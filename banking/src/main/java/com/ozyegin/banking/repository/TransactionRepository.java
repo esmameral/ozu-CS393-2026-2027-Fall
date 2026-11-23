@@ -14,5 +14,7 @@ public interface TransactionRepository extends JpaRepository<Transaction, Intege
 	public List<Transaction> getTransactionsByAmount(double amount);
 	
 	public List<TransactionSum> findAllByAccountOwner(String name);
+	
+	public List<Transaction> getAllByAccountOwner(String name);
 
 }

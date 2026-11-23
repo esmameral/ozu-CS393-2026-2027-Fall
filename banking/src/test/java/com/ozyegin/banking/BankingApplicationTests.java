@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import com.ozyegin.banking.mapper.BankAccountMapper;
 import com.ozyegin.banking.model.BankAccount;
 import com.ozyegin.banking.service.AccountService;
 
@@ -19,6 +20,9 @@ import com.ozyegin.banking.service.AccountService;
 class BankingApplicationTests {
 	@Autowired
 	AccountService service;
+	
+	@Autowired
+	BankAccountMapper mapper;
 	
 
 	@Test
@@ -34,6 +38,7 @@ class BankingApplicationTests {
 		account.debit(50.0);
 		assertTrue(account.getBalance()==950);
 		assertTrue(account.getAccountId()==0);
+	
 		service.addAccount(account);
 		assertTrue(account.getAccountId()>0);
 	}

@@ -34,5 +34,16 @@ public class ChequeTransaction extends WithdrawalTransaction {
 		this.chequeNumber = chequeNumber;
 	}
 	
+	@Override
+	public String getType() {
+		
+		return "Cheque";
+	}
+
+	@Override
+	public String getAdditionalInfo() {
+		
+		return "Cheque Number:"+chequeNumber;
+	}
 
 }

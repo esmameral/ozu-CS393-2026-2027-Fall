@@ -6,6 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.ozyegin.banking.dto.BankAccountDTO;
+import com.ozyegin.banking.dto.CreateAccountRequest;
+import com.ozyegin.banking.dto.CreateAccountResponse;
+import com.ozyegin.banking.mapper.BankAccountMapper;
 import com.ozyegin.banking.model.BankAccount;
 import com.ozyegin.banking.repository.BankAccountDAO;
 import com.ozyegin.banking.repository.BankAccountRepository;
@@ -15,6 +18,9 @@ import com.ozyegin.banking.repository.BankAccountRepository;
 public class AccountService {
 	@Autowired
 	BankAccountDAO repo;
+	
+	@Autowired
+	BankAccountMapper mapper;
 
 	@Autowired
 	BankAccountRepository bankAccountRepository;
@@ -31,9 +37,16 @@ public class AccountService {
 		return bankAccountRepository.findByOwner(owner);
 	}
 
+	public CreateAccountResponse addAccount(CreateAccountRequest req) {
+		BankAccount acc=bankAccountRepository.save(mapper.requestToEntity(req));
+		
+		return mapper.entityToResponse(acc);
+	}
+	
 	public BankAccount addAccount(BankAccount acc) {
 		return bankAccountRepository.save(acc);
 	}
+
 	
 	public List<String> getAccountNames() {
 		return bankAccountRepository.getNames();

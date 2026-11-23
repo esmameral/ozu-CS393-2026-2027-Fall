@@ -1,6 +1,5 @@
 package com.ozyegin.banking.model;
 
-import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
@@ -31,6 +30,18 @@ public class DepositTransaction extends Transaction {
 
 	public void setChannel(String channel) {
 		this.channel = channel;
+	}
+
+	@Override
+	public String getType() {
+		
+		return "Deposit";
+	}
+
+	@Override
+	public String getAdditionalInfo() {
+		
+		return "Channel:"+channel;
 	}
 
 	

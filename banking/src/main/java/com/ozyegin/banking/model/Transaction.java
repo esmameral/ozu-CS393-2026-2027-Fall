@@ -33,6 +33,9 @@ public abstract class Transaction {
 		return account;
 	}
 
+	public abstract String getType();
+	public abstract String getAdditionalInfo();
+	
 	public void setAccount(BankAccount account) {
 		this.account = account;
 	}

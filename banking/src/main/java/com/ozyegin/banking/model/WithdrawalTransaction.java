@@ -33,4 +33,16 @@ public class WithdrawalTransaction extends Transaction {
 	public void setFee(double fee) {
 		this.fee = fee;
 	}
+	
+	@Override
+	public String getType() {
+		
+		return "Withdraw";
+	}
+
+	@Override
+	public String getAdditionalInfo() {
+		
+		return "Fee:"+fee;
+	}
 }
