@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Making a new transaction</title>
+</head>
+
+<body>
+    <h2>Making a new transaction</h2>
+    <input type="text" name="ownerName" placeholder="Enter your name">
+    <input type="button" value="?">
+    <form method="GET" action="success.html">
+        <select name="account" id="account">
+            <option value="18787">18787 - 10.000 TL</option>
+            <option value="97899">97899 - 450.000 TL</option>
+            <option value="98651">98651 - 4.000 TL</option>
+        </select>
+        <br />
+        <input type="radio" name="transactionType" value="Withdraw" checked> Withdraw
+        <input type="radio" name="transactionType" value="Deposit"> Deposit
+         <br />
+         <input type="number" name="transactionAmount" placeholder="Enter an amount">
+          <input type="submit" value="OK">
+    </form>
+
+</body>
+
+</html>
