@@ -5,15 +5,24 @@
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>Create Bank Account</title>
+    <script type="text/JavaScript" src="./assets/myscripts.js"></script>
 </head>
 
 <body>
     <h2>Enter account info</h2>
-    <form method="get" action="">
+    <form method="get" action="success.html" onsubmit="saveAccount(event)">
         <table>
-            <tr><td><b>Owner Name:</b></td><td><input type="text" name="ownerName" id="owner" minlength="4" maxlength="20"></td></tr>
-            <tr><td><b>Initial Balance:</b></td><td><input type="number" name="initialBalance" id="balance" min="500" step="100"></td></tr>
-            <tr><td colspan="2"> <input type="submit" value="Create"></td></tr>
+            <tr>
+                <td><b>Owner Name:</b></td>
+                <td><input type="text" name="ownerName" id="owner" minlength="4" maxlength="20"></td>
+            </tr>
+            <tr>
+                <td><b>Initial Balance:</b></td>
+                <td><input type="number" name="initialBalance" id="balance" min="500" step="100"></td>
+            </tr>
+            <tr>
+                <td colspan="2"> <input type="submit" value="Create"></td>
+            </tr>
         </table>
     </form>
 

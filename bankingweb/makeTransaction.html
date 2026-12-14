@@ -11,17 +11,16 @@
 
 <body>
     <h2>Making a new transaction</h2>
-    <input type="text" name="ownerName" placeholder="Enter your name">
+    <input type="text" name="ownerName" id="owner" placeholder="Enter your name">
     <input type="button" value="?" onclick="getAccounts()">
-    <form method="GET" action="success.html">
-
+    <form method="GET" action="success.html" onsubmit="makeTransaction(event)">
         <div id="accList">Account List</div>
         <div id="sum"></div>
         <br />
         <input type="radio" name="transactionType" value="Withdraw" checked> Withdraw
         <input type="radio" name="transactionType" value="Deposit"> Deposit
         <br />
-        <input type="number" name="transactionAmount" placeholder="Enter an amount">
+        <input type="number" name="transactionAmount" id="transactionAmount" placeholder="Enter an amount">
         <input type="submit" value="OK">
     </form>
 
