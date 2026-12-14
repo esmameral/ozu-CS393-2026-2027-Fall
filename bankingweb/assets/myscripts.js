@@ -51,7 +51,7 @@ const makeTransaction = async (event) => {
             alert("an error occured")
         } else {
             
-            //alert("Transaction posted successfully. Trx Id:" + result.id)
+            alert("Transaction posted successfully. Trx Id:" + result.id)
             await getAccounts();
             document.getElementById("transactionAmount").value="";
         }
