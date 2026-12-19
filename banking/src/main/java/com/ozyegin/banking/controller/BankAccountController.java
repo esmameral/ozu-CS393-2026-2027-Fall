@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -63,15 +64,20 @@ public class BankAccountController {
 	    })
 
 	@GetMapping("/{owner}")
-		public ResponseEntity<?> getOwners(@PathVariable("owner") String owner) {
-	        List<BankAccountDTO> list = service.getAccountDTOs(owner);
+		public ResponseEntity<?> getOwners(@PathVariable("owner") String owner,@RequestParam(name = "detail", required = false, defaultValue = "false") boolean detail) {
+	        List<?> list = null;
 	        
-	        if (list != null && !list.isEmpty()) {
-	            return ResponseEntity.status(HttpStatus.OK).body(list);
-	        } else {
-	            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	                                 .body(Map.of("error", "No accounts found"));
-	        }
+	    		if (detail) {
+	    			list = service.getAccountDTOs(owner);
+	    		} else {
+	    			list = service.getAccountsByOwner(owner);
+	    		}
+	    		if (list != null && !list.isEmpty()) {
+	    			return ResponseEntity.status(HttpStatus.OK).body(list);
+	    		} else {
+	    			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "No accounts found"));
+	    		}
+
 	    }
 
 	

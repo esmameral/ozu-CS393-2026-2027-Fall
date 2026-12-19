@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ozyegin.banking.dto.AccountByOwnerDTO;
 import com.ozyegin.banking.dto.BankAccountDTO;
 import com.ozyegin.banking.dto.CreateAccountRequest;
 import com.ozyegin.banking.dto.CreateAccountResponse;
@@ -65,4 +66,12 @@ public class AccountService {
 	public double getBalance(int accountId) {
 		return repo.getBalance(accountId);
 	}
+
+	
+	
+public List<AccountByOwnerDTO> getAccountsByOwner(String owner) {
+		
+		return bankAccountRepository.getByOwner(owner);
+	}
+
 }
